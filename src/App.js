@@ -1,24 +1,33 @@
-import logo from './logo.svg';
-import './App.css';
+import { Routes, Route } from "react-router-dom";
+import Header from "./Components/Header";
+import Bajaj from "./Components/bajaj";
+import KTM from "./Components/KTM";
+import Models from "./Components/models";
+import Services from "./Components/services";
+import Footer from "./Components/Footer";
+import Contact from "./Components/contact";
+
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+      <Header
+        title="ABOUT KTM"
+        tagline="READY TO RACE"
+        name="Motorcycles"
+      />
+
+      <Routes>
+        <Route path="/" element={<KTM />} />
+        <Route path="/about" element={<Bajaj />} />
+        <Route path="/models" element={<Models />} />
+        <Route path="/services" element={<Services />} />
+       <Route path="/contact" element={<Contact />} /> 
+      </Routes>
+
+      {/* Footer will appear on all pages */}
+      <Footer />
+    </>
   );
 }
 

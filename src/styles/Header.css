@@ -1,0 +1,36 @@
+/* HEADER */
+.header {
+  background-color: black;
+  text-align: center;
+  padding: 10px;
+}
+
+.header h1 {
+  color: #ff6600;
+  margin: 0;
+}
+
+.header p {
+  color: #ff6600;
+  margin-top: 5px;
+}
+
+/* NAVBAR */
+.navbar {
+  background-color: #ff6600;
+  padding: 10px;
+  text-align: center;
+}
+
+.navbar a {
+  margin: 0 10px;
+  text-decoration: none;
+  color: black;
+  font-weight: bold;
+}
+
+.navbar a:hover {
+  color: white;
+}
+
+/* FOOTER */
