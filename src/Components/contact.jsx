@@ -9,202 +9,217 @@ function Contact() {
   const [phone, setPhone] = useState("");
   const [age, setAge] = useState("");
 
-  const [submittedData, setSubmittedData] = useState(null);
   const [showPopup, setShowPopup] = useState(false);
+  const [showDetailsPage, setShowDetailsPage] = useState(false);
+  const [statusCode, setStatusCode] = useState(null);
+  const [submittedData, setSubmittedData] = useState([]);
 
   const emailRef = useRef();
 
-  const handleSubmit = async () => {   
+  // 🔹 STEP 1: POST when Submit is clicked
+  const handleSubmit = async () => {
     const emailValue = emailRef.current.value;
 
-    // Validation
-    if (!firstName) { 
-      alert("First Name is required");
-      return; 
-    }
-
-    if (!lastName) {
-      alert("Last Name is required");
-      return; 
-    }
-
-    if (!emailValue) { 
-      alert("Email is required"); 
+    if (
+      !firstName ||
+      !lastName ||
+      !emailValue ||
+      !password ||
+      !confirmPassword ||
+      !phone ||
+      !age
+    ) {
+      alert("All fields must be filled before submitting.");
       return;
     }
 
-    const emailPattern = /^[^@]+@[^@]+\.[^@]+$/;
-
-    if (!emailPattern.test(emailValue)) { 
-      alert("Enter a valid email address"); 
-      return; 
-    }
-
-    if (password.length < 6) { 
-      alert("Password must be at least 6 characters"); 
+    if (phone && !/^\d{10}$/.test(phone)) {
+      alert("Phone number must be exactly 10 digits.");
       return;
     }
 
-    if (password !== confirmPassword) {
-      alert("Passwords do not match");
-      return;
-    }
-
-    if (phone.length !== 10) { 
-      alert("Phone must be 10 digits");
-      return; 
-    }
-
-    if (Number(age) < 18) {
-      alert("Age must be 18 or above"); 
-      return;
-    }
-
-   
     try {
-      const response = await fetch("https://jsonplaceholder.typicode.com/posts", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-        
-          firstName,
-          lastName,
-          email: emailValue,
-          password,
-          phone,
-          age
-        })
-      });
+      const response = await fetch(
+        "https://jsonplaceholder.typicode.com/posts",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            firstName,
+            lastName,
+            email: emailValue,
+            password,
+            phone,
+            age,
+          }), // ✅ No id passed here
+        }
+      );
 
-      const data = await response.json();
-      console.log("Server Response:", data);
+      const data = await response.json(); // ✅ convert to JSON
+
+    console.log("Returned ID:", data.id); // ✅ dummy id (101)
+
+    setStatusCode(data.id);
+  
+    setShowPopup(true);
+
 
     } catch (error) {
-      console.log("Error:", error);
       alert("Server error");
-      return;
     }
-
-   
-    setSubmittedData({
-      firstName,
-      lastName,
-      email: emailValue,
-      phone,
-      age
-    });
-
-    setShowPopup(true);
   };
 
-  const closePopup = () => {
-    setShowPopup(false);
-    setSubmittedData(null);
+  // 🔹 STEP 2: GET all data when OK is clicked
+  const handleOk = async () => {
+    try {
+      const response = await fetch(
+        "https://jsonplaceholder.typicode.com/posts",
+        {
+          method: "GET",
+        }
+      );
+
+      const data = await response.json();
+
+      setSubmittedData(data); // store full array
+
+      setShowPopup(false);
+      setShowDetailsPage(true);
+
+    } catch (error) {
+      alert("Error fetching data");
+    }
+  };
+
+  const handleBack = () => {
+    setShowDetailsPage(false);
   };
 
   return (
     <div>
-      <h2>Registration Form</h2>
+      {!showDetailsPage ? (
+        <>
+          <h2>Registration Form</h2>
 
-      {!showPopup && (
-        <table>
-          <tbody>
-            <tr>
-              <td>First Name</td>
-              <td>
-                <input
-                  type="text"
-                  value={firstName}
-                  onChange={(e) => setFirstName(e.target.value)}
-                />
-              </td>
-            </tr>
+          <table>
+            <tbody>
+              <tr>
+                <td>First Name</td>
+                <td>
+                  <input
+                    type="text"
+                    value={firstName}
+                    onChange={(e) => setFirstName(e.target.value)}
+                  />
+                </td>
+              </tr>
 
-            <tr>
-              <td>Last Name</td>
-              <td>
-                <input
-                  type="text"
-                  value={lastName}
-                  onChange={(e) => setLastName(e.target.value)}
-                />
-              </td>
-            </tr>
+              <tr>
+                <td>Last Name</td>
+                <td>
+                  <input
+                    type="text"
+                    value={lastName}
+                    onChange={(e) => setLastName(e.target.value)}
+                  />
+                </td>
+              </tr>
 
-            <tr>
-              <td>Email</td>
-              <td>
-                <input type="email" ref={emailRef} />
-              </td>
-            </tr>
+              <tr>
+                <td>Email</td>
+                <td>
+                  <input type="email" ref={emailRef} />
+                </td>
+              </tr>
 
-            <tr>
-              <td>Password</td>
-              <td>
-                <input
-                  type="password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                />
-              </td>
-            </tr>
+              <tr>
+                <td>Password</td>
+                <td>
+                  <input
+                    type="password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                  />
+                </td>
+              </tr>
 
-            <tr>
-              <td>Confirm Password</td>
-              <td>
-                <input
-                  type="password"
-                  value={confirmPassword}
-                  onChange={(e) => setConfirmPassword(e.target.value)}
-                />
-              </td>
-            </tr>
+              <tr>
+                <td>Confirm Password</td>
+                <td>
+                  <input
+                    type="password"
+                    value={confirmPassword}
+                    onChange={(e) => setConfirmPassword(e.target.value)}
+                  />
+                </td>
+              </tr>
 
-            <tr>
-              <td>Phone</td>
-              <td>
-                <input
-                  type="text"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                />
-              </td>
-            </tr>
+              <tr>
+                <td>Phone</td>
+                <td>
+                  <input
+                    type="text"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    maxLength="10"
+                    pattern="\d{10}"
+                  />
+                </td>
+              </tr>
 
-            <tr>
-              <td>Age</td>
-              <td>
-                <input
-                  type="number"
-                  value={age}
-                  onChange={(e) => setAge(e.target.value)}
-                />
-              </td>
-            </tr>
+              <tr>
+                <td>Age</td>
+                <td>
+                  <input
+                    type="number"
+                    value={age}
+                    onChange={(e) => setAge(e.target.value)}
+                  />
+                </td>
+              </tr>
 
-            <tr>
-              <td colSpan="2" align="center">
-                <input type="button" value="Submit" onClick={handleSubmit} />
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      )}
+              <tr>
+                <td colSpan="2" align="center">
+                  <input type="button" value="Submit" onClick={handleSubmit} />
+                </td>
+              </tr>
+            </tbody>
+          </table>
 
-      {showPopup && submittedData && (
-        <div className="popup-overlay">
-          <div className="popup-content">
-            <h3>Submitted Details</h3>
-            <p><strong>First Name:</strong> {submittedData.firstName}</p>
-            <p><strong>Last Name:</strong> {submittedData.lastName}</p>
-            <p><strong>Email:</strong> {submittedData.email}</p>
-            <p><strong>Phone:</strong> {submittedData.phone}</p>
-            <p><strong>Age:</strong> {submittedData.age}</p>
-            <button onClick={closePopup}>Close</button>
-          </div>
-        </div>
+          {/* Popup */}
+          {showPopup && (
+            <div className="popup-overlay">
+              <div className="popup-content">
+                <h3>POST Successful</h3>
+                <p><strong>Status Code:</strong> {statusCode}</p>
+                <button onClick={handleOk}>OK</button>
+              </div>
+            </div>
+          )}
+        </>
+      ) : (
+        <>
+          <h2>GET Response Data</h2>
+
+          {submittedData.map((item) => (
+            <div
+              key={item.id}
+              style={{
+                border: "1px solid black",
+                margin: "10px",
+                padding: "10px",
+              }}
+            >
+              <p><strong>ID:</strong> {item.id}</p>
+              <p><strong>Title:</strong> {item.title}</p>
+              <p><strong>Body:</strong> {item.body}</p>
+            </div>
+          ))}
+
+          <button onClick={handleBack}>Back</button>
+        </>
       )}
     </div>
   );
