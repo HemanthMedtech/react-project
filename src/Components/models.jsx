@@ -32,7 +32,7 @@ function KTMModels() {
             <div className="bike-info">
               <h3>KTM Duke 390</h3>
               <p>
-                A high-performance naked bike with powerful engine and aggressive design.
+                A high-performance naked bike with powerful engine and aggressive design.Where it can compatate to the 600cc bikes.
               </p>
             </div>
           </div>

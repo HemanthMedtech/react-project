@@ -31,7 +31,7 @@ function About() {
         <p>
           KTM follows the philosophy of innovation, performance, and speed. Every
           KTM bike is designed with racing DNA, modern technology, lightweight
-          design, and aggressive styling.
+          design, and aggressive styling.It is single cylinder engine.
         </p>
       </div>
 
