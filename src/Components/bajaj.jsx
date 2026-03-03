@@ -27,7 +27,7 @@ function About() {
       </div>
 
       <div className="section">
-        <h2>KTM Vision & Philosophy</h2>
+        <h2>KTM Vision </h2>
         <p>
           KTM follows the philosophy of innovation, performance, and speed. Every
           KTM bike is designed with racing DNA, modern technology, lightweight
